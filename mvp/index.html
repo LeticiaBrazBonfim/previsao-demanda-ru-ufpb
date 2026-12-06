@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1729">
+
+    <meta name="description"
+          content="RU Analytics: previsão de acessos ao Restaurante Universitário dos estudantes dos cursos técnicos da UFPB.">
+
+    <title>RU Analytics | Inteligência Operacional</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <nav class="navbar">
+
+            <div class="marca">
+
+                <div class="logo">
+                    <img src="assets/logo.svg"
+                         alt=""
+                         width="48"
+                         height="48">
+                </div>
+
+                <div>
+                    <strong>RU Analytics</strong>
+                    <small>Inteligência operacional</small>
+                </div>
+
+            </div>
+
+        </nav>
+
+        <div class="hero">
+
+            <span class="eyebrow">
+                UFPB · CIÊNCIA DE DADOS PARA NEGÓCIOS
+            </span>
+
+            <h1>
+                Planeje hoje.<br>
+                <span>Antecipe amanhã.</span>
+            </h1>
+
+            <p>
+                Inteligência de dados aplicada à previsão de
+                acessos ao Restaurante Universitário dos
+                estudantes dos cursos técnicos da UFPB.
+            </p>
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="container">
+
+        <!-- IDENTIFICAÇÃO DA BASE -->
+
+        <div id="aviso-dados"
+             class="aviso-dados"
+             role="status">
+
+            Carregando base de dados...
+
+        </div>
+
+        <!-- INFORMAÇÕES DO MODELO -->
+
+        <section class="metricas">
+
+            <article class="mini-card">
+
+                <span class="mini-label">
+                    MODELO PREDITIVO
+                </span>
+
+                <h3>Média histórica</h3>
+
+                <p>Por dia da semana</p>
+
+            </article>
+
+            <article class="mini-card">
+
+                <span class="mini-label">
+                    HORIZONTE
+                </span>
+
+                <h3>Planejamento diário</h3>
+
+                <p>Previsão de acessos ao RU</p>
+
+            </article>
+
+            <article class="mini-card">
+
+                <span class="mini-label">
+                    ESCOPO DA ANÁLISE
+                </span>
+
+                <h3>Cursos técnicos</h3>
+
+                <p>Estudantes dos cursos técnicos da UFPB</p>
+
+            </article>
+
+        </section>
+
+        <!-- DASHBOARD DE PREVISÃO -->
+
+        <section class="dashboard">
+
+            <!-- CONFIGURAÇÃO -->
+
+            <article class="card configuracao">
+
+                <span class="section-label">
+                    01 / CONFIGURAÇÃO
+                </span>
+
+                <h2>Consultar previsão</h2>
+
+                <p class="descricao">
+                    Selecione os filtros para estimar a quantidade
+                    de acessos ao RU dos estudantes dos cursos técnicos.
+                </p>
+
+                <form id="form-previsao">
+
+                    <div class="campo">
+
+                        <label for="data">
+                            Data da previsão
+                        </label>
+
+                        <input type="date"
+                               id="data"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="refeicao">
+                            Tipo de refeição
+                        </label>
+
+                        <select id="refeicao" required>
+
+                            <option value="">
+                                Selecione a refeição
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="curso">
+                            Curso técnico
+                        </label>
+
+                        <select id="curso" required>
+
+                            <option value="">
+                                Selecione o curso técnico
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            id="consultar"
+                            disabled>
+
+                        Gerar previsão
+
+                        <span aria-hidden="true">→</span>
+
+                    </button>
+
+                </form>
+
+            </article>
+
+            <!-- RESULTADO -->
+
+            <article class="card resultado">
+
+                <span class="section-label">
+                    02 / RESULTADO
+                </span>
+
+                <h2>Demanda estimada</h2>
+
+                <div class="indicador" aria-live="polite">
+
+                    <span class="indicador-label">
+                        PREVISÃO DE ACESSOS
+                    </span>
+
+                    <strong id="valor-previsao">--</strong>
+
+                    <p>
+                        Acessos registrados estimados de
+                        estudantes dos cursos técnicos
+                    </p>
+
+                </div>
+
+                <div class="metodologia">
+
+                    <h3>Fundamento da previsão</h3>
+
+                    <p id="explicacao">
+                        Configure os filtros para consultar
+                        uma previsão.
+                    </p>
+
+                </div>
+
+                <div class="resultado-footer">
+
+                    <span>Baseline sazonal semanal</span>
+
+                    <span id="data-corte">--</span>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- TRANSPARÊNCIA METODOLÓGICA -->
+
+        <section class="limitacoes">
+
+            <span class="section-label">
+                03 / TRANSPARÊNCIA
+            </span>
+
+            <h2>Inteligência com responsabilidade</h2>
+
+            <p>
+                <strong>Metodologia:</strong>
+                as previsões são calculadas por meio da média
+                histórica de acessos registrados, considerando
+                o dia da semana, o tipo de refeição e o curso
+                técnico selecionado.
+            </p>
+
+            <p>
+                <strong>Histórico insuficiente:</strong>
+                quando não há registros para o dia da semana
+                selecionado, utiliza-se a média geral do grupo,
+                desde que exista histórico disponível.
+                Caso contrário, nenhuma estimativa é apresentada.
+            </p>
+
+            <p>
+                <strong>Escopo:</strong>
+                as previsões contemplam exclusivamente os
+                estudantes dos cursos técnicos abrangidos pela
+                base de dados, não representando a demanda
+                total do Restaurante Universitário da UFPB.
+            </p>
+
+            <p>
+                <strong>Interpretação:</strong>
+                os resultados representam estimativas de acessos
+                registrados, e não necessariamente a quantidade
+                de estudantes distintos ou de refeições produzidas.
+            </p>
+
+            <p>
+                <strong>Limitações:</strong>
+                a ferramenta apoia o planejamento operacional,
+                mas não garante o funcionamento do restaurante,
+                sua capacidade de atendimento ou a demanda efetiva.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <strong>RU Analytics</strong>
+
+            <p>
+                Inteligência de dados aplicada à gestão universitária
+            </p>
+
+            <p>
+                Universidade Federal da Paraíba
+            </p>
+
+            <p>
+                Ciência de Dados para Negócios · Equipe 02
+            </p>
+
+            <small>
+                2026 · Projeto acadêmico · MVP 1.0
+            </small>
+
+            <small>
+                Imagem do cabeçalho meramente ilustrativa,
+                gerada por inteligência artificial.
+            </small>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
