@@ -1,6 +1,6 @@
-# Previsão de demanda do RU/UFPB — piloto sintético
+# Previsão de demanda do RU/UFPB
 
-Este repositório prepara um método para estimar, **na véspera**, quantas refeições serão servidas no dia seguinte por **tipo de refeição e curso**. O total do RU é a soma dos cursos com cobertura completa. A Entrega 04 usa somente dados **inteiramente sintéticos**. Os dados institucionais da UFPB ainda não foram recebidos, e as métricas não descrevem o RU real.
+O projeto investiga como estimar, **na véspera**, a demanda do dia seguinte por **tipo de refeição e curso**. As entregas E04–E06 usam dados **inteiramente sintéticos**. A versão com a extração institucional avalia a previsão de acessos registrados dos cursos técnicos. Os resultados para refeições servidas e para o total do RU dependem de evidência sobre a unidade do registro e de cobertura completa.
 
 ## Entrega 04
 
@@ -43,8 +43,6 @@ Abra o notebook principal e use **Restart Kernel and Run All Cells**. Para execu
 
 O notebook grava quatro arquivos reproduzíveis em `dados/processado/`: `base_analitica_diaria_curso.csv` (principal), `base_analitica_diaria.csv` (total do RU), `resultados_baselines_validacao_por_curso.csv` e `resultados_baselines_total_diario.csv`. Essa pasta é ignorada pelo Git; as saídas são reconstruídas pela execução. Os três CSVs de entrada em `dados/bruto/mock/` são preservados. Para regenerá-los com a semente fixa, execute `src/gerar_mock_diario.py` após instalar as dependências.
 
-Para dados reais, a primeira célula de código contém `MODO`, `BRUTOS`, `COBERTURA_REAL`, `COLUNA_VALOR_EVENTO` e os cortes de data. Além de adaptar o esquema, prepare `cobertura_real.csv` com `data`, `tipo_refeicao`, `curso`, `aberto` e `extracao_completa` (`sim`/`nao`), uma linha por curso ativo e refeição em cada data. **Sem comprovação de cobertura, ausência de evento não vira zero.** Não coloque arquivos institucionais em `dados/bruto/mock/` nem os publique no repositório.
-
 Para reconstruir o relatório PDF a partir do Markdown: `.\.venv\Scripts\python.exe src\gerar_relatorio_pdf_e04.py`.
 
 Para executar e reconstruir as entregas mais recentes:
@@ -54,6 +52,33 @@ Para executar e reconstruir as entregas mais recentes:
 .\.venv\Scripts\python.exe -m nbconvert --to notebook --execute notebooks\E06_equipe02_relatorio_preliminar.ipynb --output E06_equipe02_relatorio_preliminar.ipynb --output-dir notebooks
 .\.venv\Scripts\python.exe src\gerar_relatorios_pdf_e05_e06.py
 ```
+
+## Base local de acessos reais
+
+Com os `.csv.gz` institucionais em `dados/bruto/real/`, execute na raiz do projeto:
+
+```powershell
+.\.venv\Scripts\python.exe src\gerar_base_acessos_ru_real.py
+```
+
+O script lê a extração de acessos, o cadastro de cursos e o cadastro de discentes. Gera `dados/processado/base_acessos_ru_real.csv`, com uma linha por data, código de refeição e código de curso observados. A contagem `quantidade_acessos_registrados` abrange os códigos de restaurante presentes na extração. Os códigos de refeição recebidos são preservados. O nome de curso é informativo e fica vazio quando o código não consta no catálogo. A base agregada não contém identificadores de discentes.
+
+Para recortar um restaurante, filtre os códigos na fonte antes de agregar. Uma combinação ausente nessa base fica sem alvo. Os arquivos institucionais e seus derivados ficam nas pastas locais ignoradas pelo Git.
+
+## Sprints 3 a 5 — Comparação, teste e entrega local
+
+O [notebook coletivo dos dados reais](notebooks/ru_ufpb_dados_reais.ipynb) agrega a fonte no recorte de restaurante inferido a partir do diagnóstico local. Compara baselines históricos, Ridge, árvore e Random Forest na validação. Depois de fixar a configuração, avalia Random Forest e o melhor baseline de calendário no período de teste, sem alterar a seleção. As entradas são calendário e códigos de refeição e curso conhecidos a partir do histórico anterior ao teste.
+
+Para reproduzir a versão de entrega, coloque a extração autorizada em `dados/bruto/real/` e execute na raiz do projeto. A cópia com resultados fica em `dados/processado/`, pasta ignorada pelo Git.
+
+```powershell
+$env:RU_MODO_TESTE = 'observados'
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute notebooks/ru_ufpb_dados_reais.ipynb --output ru_ufpb_dados_reais.sprint5.executado.ipynb --output-dir dados/processado --ExecutePreprocessor.timeout=180
+```
+
+O modo `observados` reproduz os erros gerais, por curso e por refeição nas combinações do teste que têm registros e previsão. A ausência de registros segue sem alvo. Por padrão, `preparo` executa só a comparação de validação. O modo `cobertura_confirmada` é reservado para uma futura tabela local de cobertura verificada.
+
+A versão executada e o relatório `dados/processado/relatorio_final_ru_ufpb.html`, que inclui o resumo para apresentação, são de revisão local. Na revisão para uma eventual publicação, confira a lista de arquivos e mantenha o notebook de origem sem saídas institucionais.
 
 ## Limites
 

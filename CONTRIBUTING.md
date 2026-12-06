@@ -21,4 +21,4 @@ Quem abriu o PR não pode aprová-lo. A aprovação técnica deve vir de outro i
 
 Na sua `feature/*`, execute `git fetch origin` e `git merge origin/develop/mock`. Se houver conflito, edite os arquivos indicados, confira o resultado, execute `git add <arquivos>`, `git commit` e `git push`. Peça nova revisão depois da atualização.
 
-Não faça push, force push, merge, exclusão ou renomeação de `main` ou `develop/mock`. Não publique credenciais, dados reais sensíveis nem o conteúdo local de `docs_agente/`.
+Não faça push direto, force push, merge direto, exclusão ou renomeação de `main` ou `develop/mock`. A integração de PRs segue as regras de aprovação e de responsabilidade acima. Não publique credenciais, dados reais sensíveis nem o conteúdo local de `docs_agente/`.
