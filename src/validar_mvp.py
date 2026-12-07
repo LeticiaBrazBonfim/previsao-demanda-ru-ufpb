@@ -13,9 +13,9 @@ df = pd.read_csv(
 
 df["data"] = pd.to_datetime(df["data"])
 
-# Carregar o JSON utilizado pelo MVP
+# Carregar o JSON gerado a partir dos dados reais
 with open(
-    RAIZ / "dados/processado/mvp_local/medias-demo.json",
+    RAIZ / "dados/processado/mvp_local/medias-real.json",
     encoding="utf-8"
 ) as arquivo:
     base = json.load(arquivo)

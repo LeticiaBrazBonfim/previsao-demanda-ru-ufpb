@@ -23,15 +23,30 @@ de estudantes dos cursos técnicos.
 
 ## Metodologia
 
-O modelo utiliza a média histórica dos acessos registrados
-para o mesmo dia da semana, considerando os filtros
-selecionados pelo usuário.
+O MVP utiliza a média histórica dos acessos registrados
+para o mesmo dia da semana, considerando o curso técnico
+e o tipo de refeição selecionados pelo usuário.
 
 Quando não existe histórico específico para aquele dia,
 o sistema utiliza a média histórica geral da combinação.
+Na ausência de histórico suficiente, informa que não
+é possível realizar a estimativa.
 
-Caso não exista histórico suficiente, o sistema informa
-que não é possível realizar a estimativa.
+Durante a Entrega 06, foram avaliados diferentes modelos,
+incluindo Ridge, Random Forest, Árvore de Decisão e
+métodos de referência (baselines). O Ridge foi selecionado
+na avaliação registrada naquela entrega.
+
+Para esta versão do MVP, optou-se pela média histórica
+por sua simplicidade, facilidade de interpretação e
+compatibilidade com a hospedagem estática.
+
+A interface não executa o Ridge nem o Random Forest.
+As estimativas são obtidas a partir das médias previamente
+calculadas em Python e armazenadas em formato JSON.
+
+A escolha metodológica do MVP não implica superioridade
+preditiva sobre os demais modelos avaliados.
 
 ## Tecnologias utilizadas
 
