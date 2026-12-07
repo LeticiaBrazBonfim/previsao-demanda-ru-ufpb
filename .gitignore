@@ -3,10 +3,27 @@
 venv/
 ENV/
 
+# Variáveis locais e chaves privadas
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Arquivos de bytecode Python
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Caches, logs e arquivos temporários
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.log
+*.tmp
+*.temp
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
@@ -24,6 +41,12 @@ dados/bruto/mock/*
 dados/processado/*
 !dados/processado/.gitkeep
 
+# Dados locais usados ao reproduzir o código do pacote final
+/E08_equipe02_final/06_codigo/dados/
+/E08_equipe02_final/06_codigo/data/*
+!/E08_equipe02_final/06_codigo/data/README.md
+/E08_equipe02_final.zip
+
 # Arquivos de sistema operacional
 .DS_Store
 Thumbs.db
@@ -32,5 +55,16 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Arquivos Agente IA
+# Instruções e configurações locais de agentes
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+.codex/
+.cursor/
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
 docs_agente/
