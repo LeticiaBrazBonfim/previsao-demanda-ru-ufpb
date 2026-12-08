@@ -1,5 +1,11 @@
 "use strict";
 const TODOS = "__todos__";
+const gruposRefeicoesReais = new Map([
+    ["Café", ["1", "4"]],
+    ["Almoço", ["2", "5"]],
+    ["Jantar", ["3", "6"]],
+    ["Lanche Noturno", ["7", "8"]],
+].flatMap(([nome, codigos]) => codigos.map(codigo => [codigo, {id: codigos[0], nome}])));
 const numero = new Intl.NumberFormat("pt-BR");
 const real = new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL",minimumFractionDigits:0,maximumFractionDigits:2});
 const mes = new Intl.DateTimeFormat("pt-BR",{month:"short",year:"numeric"});
@@ -35,8 +41,18 @@ function scope(base, curso) {return base.cursos.filter(c=>curso===TODOS||c.id===
 function resumir(base, registros, curso){
     const custos=new Map(base.refeicoes.map(r=>[r.id,r.custo_centavos]));
     const cursos=scope(base,curso).map(c=>({id:c.id,nome:c.nome,n:null,valor:null}));
-    const refeicoes=base.refeicoes.map(r=>({id:r.id,nome:r.nome,n:null,valor:null}));
-    const cMap=new Map(cursos.map(c=>[c.id,c])),rMap=new Map(refeicoes.map(r=>[r.id,r]));
+    const cMap=new Map(cursos.map(c=>[c.id,c]));
+    const grupos = base.tipo_dados === "real_local" ? gruposRefeicoesReais : null;
+    const refeicoesPorGrupo = new Map();
+    const rMap = new Map();
+    // Os códigos continuam separados na base e nas médias por curso e refeição.
+    for (const refeicao of base.refeicoes) {
+        const {id, nome} = grupos?.get(refeicao.id) ?? refeicao;
+        if (!refeicoesPorGrupo.has(id)) {
+            refeicoesPorGrupo.set(id, {id, nome, n: null, valor: null});
+        }
+        rMap.set(refeicao.id, refeicoesPorGrupo.get(id));
+    }
     let n=null,valor=null;
     for(const [,c,r,q] of registros){
         if(!cMap.has(c))continue;
@@ -46,7 +62,7 @@ function resumir(base, registros, curso){
     }
     // Ordena pelo valor monetário, mantendo ausência de registro por último.
     const porValor=(a,b)=>(b.valor??-1)-(a.valor??-1)||a.nome.localeCompare(b.nome,"pt-BR");
-    refeicoes.sort(porValor);
+    const refeicoes = [...refeicoesPorGrupo.values()].sort(porValor);
     cursos.sort(porValor);
     return {n,valor,cursos,refeicoes};
 }
@@ -56,17 +72,41 @@ function resumir(base, registros, curso){
 // Arredondar cada combinação uma única vez garante totais aditivos.
 function prever(base, hoje, curso) {
     const amanha=deslocar(hoje,1),dia=asDate(amanha).getDay(),mapa=new Map();
+    const usaJanelaRecente = base.tipo_dados === "real_local";
+    const inicioAtividade = usaJanelaRecente ? deslocar(amanha, -365) : null;
+    const inicioMedia = usaJanelaRecente ? deslocar(amanha, -90) : null;
     for(const [d,c,r,n] of base.registros){
         if(d>hoje||(curso!==TODOS&&c!==curso))continue;
         const k=chave(c,r);
-        if(!mapa.has(k))mapa.set(k,{c,r,soma:0,num:0,somaDia:0,numDia:0});
-        const x=mapa.get(k);x.soma+=n;x.num++;
-        if(asDate(d).getDay()===dia){x.somaDia+=n;x.numDia++;}
+        if (!mapa.has(k)) {
+            mapa.set(k, {c, r, soma: 0, num: 0, somaDia: 0, numDia: 0, ativo: false,
+                recente: {soma: 0, num: 0, somaDia: 0, numDia: 0}});
+        }
+        const x = mapa.get(k);
+        const mesmoDia = asDate(d).getDay() === dia;
+        x.soma += n;
+        x.num++;
+        if (mesmoDia) {
+            x.somaDia += n;
+            x.numDia++;
+        }
+        if (inicioAtividade && d >= inicioAtividade) x.ativo = true;
+        if (inicioMedia && d >= inicioMedia) {
+            x.recente.soma += n;
+            x.recente.num++;
+            if (mesmoDia) {
+                x.recente.somaDia += n;
+                x.recente.numDia++;
+            }
+        }
     }
     const registros=[];let fallback=0;
     for(const x of mapa.values()){
-        if(!x.numDia)fallback++;
-        registros.push([amanha,x.c,x.r,Math.round(x.numDia?x.somaDia/x.numDia:x.soma/x.num)]);
+        if (inicioAtividade && !x.ativo) continue;
+        const janela = x.recente.num ? x.recente : x;
+        if (!janela.numDia) fallback++;
+        const media = janela.numDia ? janela.somaDia / janela.numDia : janela.soma / janela.num;
+        registros.push([amanha, x.c, x.r, Math.round(media)]);
     }
     return {...resumir(base,registros,curso),amanha,fallback,combinacoes:registros.length};
 }
@@ -100,7 +140,12 @@ function historico(base,inicio,fim,curso,grupo){
     }
     return {...resumir(base,linhas,curso),periodos,dias:dias.size};
 }
-function intervaloPadrao(hoje){return [deslocar(hoje,-29),hoje];}
+function intervaloPadrao(hoje, base) {
+    if (base?.tipo_dados === "real_local" && base.inicio <= hoje) {
+        return [base.inicio, base.fim < hoje ? base.fim : hoje];
+    }
+    return [deslocar(hoje, -29), hoje];
+}
 // Compacta apenas lacunas consecutivas do modo Dia. O histórico original,
 // o intervalo escolhido e todos os valores observados permanecem intactos.
 function compactarLacunas(periodos){
@@ -211,7 +256,19 @@ if(typeof document!=="undefined"){
         }
         return true;
     }
-    function atualizarPrevisao(){if(!base)return;prev=prever(base,hoje,curso.value);$("data-previsao").textContent="Amanhã · "+fmtData(prev.amanha);painel("p",prev);$("metodo").textContent="Previsão: média histórica por dia da semana, por curso e refeição; "+(prev.fallback?prev.fallback+" combinação(ões) com média geral como alternativa.":"média geral como alternativa quando não há histórico semanal.");}
+    function atualizarPrevisao() {
+        if (!base) return;
+        prev = prever(base, hoje, curso.value);
+        $("data-previsao").textContent = "Amanhã · " + fmtData(prev.amanha);
+        painel("p", prev);
+        const alternativa = prev.fallback
+            ? ` A média geral foi usada em ${prev.fallback} combinação(ões).`
+            : " Quando falta histórico semanal, aplica-se a média geral.";
+        const atividade = base.tipo_dados === "real_local"
+            ? " A versão real prioriza os últimos 90 dias e exige pelo menos um registro nos últimos 365 dias para cada combinação."
+            : "";
+        $("metodo").textContent = "A previsão usa a média histórica por dia da semana, curso e refeição." + alternativa + atividade;
+    }
     function atualizarHistorico(){
         if(!base)return;
         if(!datasValidas()){
@@ -235,9 +292,9 @@ if(typeof document!=="undefined"){
     // local e atualiza limites; preserva um intervalo escolhido pelo usuário.
     function atualizarRelogio(){
         const novo=iso(new Date());if(novo===ultimaData)return;
-        const padrao=intervaloPadrao(hoje),eraPadrao=inicio.value===padrao[0]&&fim.value===padrao[1];
+        const padrao=intervaloPadrao(hoje,base),eraPadrao=inicio.value===padrao[0]&&fim.value===padrao[1];
         hoje=ultimaData=novo;inicio.max=fim.max=hoje;
-        if(eraPadrao)[inicio.value,fim.value]=intervaloPadrao(hoje);
+        if(eraPadrao)[inicio.value,fim.value]=intervaloPadrao(hoje,base);
         if(base){const minData=base.inicio<inicio.value?base.inicio:inicio.value;inicio.min=fim.min=minData;}
         atualizarPrevisao();atualizarHistorico();
     }
@@ -247,6 +304,10 @@ if(typeof document!=="undefined"){
         try{
             const r=await fetch("historico-demo.json",{cache:"no-cache"});if(!r.ok)throw Error("Arquivo histórico indisponível.");
             base=validarBase(await r.json());
+            const [inicioInicial, fimInicial] = intervaloPadrao(hoje);
+            if (inicio.value === inicioInicial && fim.value === fimInicial) {
+                [inicio.value, fim.value] = intervaloPadrao(hoje, base);
+            }
             // Intervalo pode começar antes da cobertura da base: não inventa dados.
             const minData=base.inicio<inicio.value?base.inicio:inicio.value;
             inicio.min=fim.min=minData;

@@ -32,6 +32,8 @@ O código do MVP fica em `06_codigo/app/`. O script `06_codigo/src/gerar_histori
 
 A previsão utiliza a média dos acessos diários observados para o mesmo dia da semana por curso e refeição. A alternativa é a média geral da combinação quando falta histórico semanal. Sem observações, a ausência de estimativa deve ser informada. Os resultados inteiros são somados por curso e refeição. O MVP não executa os modelos Ridge ou Random Forest avaliados na E06.
 
+Na versão real local, cada combinação de curso e código de refeição precisa de pelo menos um registro nos 365 dias anteriores à previsão. Para as combinações elegíveis, calcula-se primeiro a média do mesmo dia da semana nos 90 dias anteriores. Se faltarem observações desse dia da semana, mas houver registros na janela, usa-se a média geral dos 90 dias. Se não houver registros nos 90 dias, aplica-se a média do histórico até a véspera, com preferência pelo mesmo dia da semana. O arredondamento ocorre por combinação antes de somar os resultados. A demonstração sintética continua usando o histórico disponível até a véspera para calcular a média.
+
 Para a demonstração pública, os custos unitários são simulados: café da manhã R$ 5, almoço R$ 12 e jantar R$ 10. Os valores são calculados pela multiplicação das respectivas quantidades e não indicam gastos ou preços oficiais.
 
 ### Demonstração sintética local
@@ -55,7 +57,7 @@ O processo exige acesso autorizado aos arquivos reais em `.dados_locais/bruto/re
 
 Execute o primeiro comando para regenerar a base se o CSV local ainda não existir ou tiver sido gerado sem `restaurante_campus`. O MVP filtra o código `3` antes de agregar, seguindo o recorte exploratório do notebook consolidado. A correspondência desse código com o RU de Bananeiras depende de confirmação institucional. Os códigos e rótulos de refeição são preservados, inclusive quando dois códigos recebem o mesmo custo de simulação. O custo simulado dos códigos `7` e `8` é de R$ 5,00 por padrão e pode ser ajustado com `--custo-lanche`.
 
-Acesse http://127.0.0.1:8020. Mantenha a cópia local e seu JSON fora do versionamento e da publicação.
+Acesse http://127.0.0.1:8020. O filtro histórico abre entre a primeira e a última data disponível no arquivo, com a data de hoje como limite superior. Nos dois painéis, o detalhamento agrupa Café (`1` e `4`), Almoço (`2` e `5`), Jantar (`3` e `6`) e Lanche Noturno (`7` e `8`). O agrupamento soma quantidades e valores simulados no painel. Os códigos originais permanecem no JSON e no cálculo das médias. Mantenha a cópia local e seu JSON fora do versionamento e da publicação.
 
 ## 3. Registro de validação
 
@@ -68,6 +70,7 @@ Acesse http://127.0.0.1:8020. Mantenha a cópia local e seu JSON fora do version
 | Calendário original sem seletor extra | Conferido | Interface final conferida localmente |
 | Ordenação decrescente em R$, título e previsão independente do agrupamento | Conferidos | Interface final e gravação de 07/12 |
 | Base real do painel novo | O script reconcilia o total com o CSV filtrado pelo restaurante `3` | Saída de `src/preparar_mvp_real_local.py` |
+| Previsão real com janela recente | Comparação retrospectiva com a média do histórico completo e janelas de 90, 180 e 365 dias. A rotina usa somente registros disponíveis até a véspera de cada data avaliada | Erro absoluto médio e viés por curso e dia observado. Resultados detalhados em `docs_agente/validacao_mvp_real.md`, de uso interno |
 | Interface real atualizada | Não registrada como validação funcional integral | A reconciliação não substitui teste visual e funcional com dados reais |
 | Acurácia futura do MVP | Não demonstrada por esses testes | Necessita avaliação temporal apropriada |
 | Feedback do Demo Day e devolutiva | A registrar após 10/12 | Responsabilidade coletiva |

@@ -11,7 +11,7 @@ Apoiar o planejamento do Restaurante Universitário mediante a consulta de acess
 ## Como utilizar
 
 1. Selecione um curso ou mantenha **Todos os cursos**. Essa escolha afeta os dois painéis.
-2. Defina as datas inicial e final no filtro **Período do histórico**. O intervalo inicial abrange os últimos 30 dias, incluindo hoje; a data final não pode ultrapassar hoje.
+2. Defina as datas inicial e final no filtro **Período do histórico**. A demonstração sintética começa nos últimos 30 dias, incluindo hoje. A versão real local começa na primeira data do arquivo e vai até a última data disponível. A data final não pode ultrapassar hoje.
 3. Em **Dados Históricos**, escolha **Dia, Mês, Trimestre ou Ano**. O agrupamento altera apenas o gráfico temporal Valor Total (R$). Os indicadores de acessos e valor total e os detalhamentos por curso e refeição somam todo o intervalo do calendário original. Não existe um filtro adicional de período.
 4. Consulte a previsão de amanhã, indicada em verde. A data da previsão segue o horário local do navegador. O calendário histórico e seu agrupamento não alteram essa previsão.
 
@@ -23,7 +23,15 @@ O gráfico **Valor Total (R$)** apresenta os períodos históricos em ordem cron
 
 Para cada combinação curso × refeição, a aplicação calcula a média dos acessos diários observados no mesmo dia da semana da previsão, utilizando os registros disponíveis até hoje. Quando não há histórico daquele dia da semana, utiliza a média geral da combinação. Sem histórico suficiente, não apresenta estimativa para a combinação. A quantidade é arredondada por combinação e depois somada, de modo que os detalhamentos sejam coerentes com os totais.
 
-Datas diferentes que correspondem ao mesmo dia da semana podem apresentar a mesma quantidade estimada quando o histórico permanece inalterado.
+Na versão real, uma combinação de curso e código de refeição entra na previsão se tiver pelo menos um registro nos 365 dias anteriores à data prevista. Para cada combinação elegível, a estimativa segue esta ordem:
+
+1. Média dos acessos observados no mesmo dia da semana nos 90 dias anteriores à previsão.
+2. Média geral dos mesmos 90 dias, se a janela tiver registros em outros dias da semana.
+3. Média do histórico disponível até a véspera, com preferência pelo mesmo dia da semana, se a janela de 90 dias estiver vazia.
+
+Combinações sem atividade recente continuam visíveis quando o intervalo histórico inclui seus registros. A demonstração sintética usa as médias do histórico disponível até a véspera.
+
+Datas diferentes que correspondem ao mesmo dia da semana podem apresentar a mesma quantidade estimada quando o histórico e as combinações elegíveis permanecem iguais.
 
 A interface executa uma média histórica, não Ridge nem Random Forest. Na E06 consolidada, Ridge foi selecionado na validação (MAE 1,703), seguido por Random Forest (MAE 1,859). O teste de 2026 não foi avaliado naquela entrega. A média histórica foi adotada no MVP pela transparência, simplicidade e possibilidade de execução no navegador, não por uma superioridade preditiva comprovada. As métricas da E06 não devem ser atribuídas ao MVP.
 
@@ -68,6 +76,8 @@ Na versão anterior, foram verificadas 196 médias sintéticas e 436 médias rea
 O gerador do painel atualizado reconciliou os acessos sintéticos com a fonte. A correção final foi conferida localmente em 07/12/2026: 32 cenários combinaram quatro agrupamentos, dois filtros de curso e quatro intervalos. Os totais históricos permaneceram iguais ao alternar o agrupamento; a ordenação monetária, o título e a independência da previsão foram preservados.
 
 A versão real local filtra `restaurante_campus = 3` antes de agregar, seguindo o recorte exploratório do notebook consolidado. A correspondência desse código com o RU de Bananeiras depende de confirmação institucional. A versão real preserva os códigos e rótulos de refeição da fonte e reconcilia o total de acessos com as linhas desse recorte. A validação funcional com dados reais é uma etapa separada.
+
+Os detalhamentos do histórico e da previsão real exibem Café (`1` e `4`), Almoço (`2` e `5`), Jantar (`3` e `6`) e Lanche Noturno (`7` e `8`). Cada linha soma os acessos e os valores simulados dos dois códigos. A previsão continua calculada por curso e código, com arredondamento antes da soma por tipo de refeição.
 
 ## Publicação, privacidade e limitações
 
