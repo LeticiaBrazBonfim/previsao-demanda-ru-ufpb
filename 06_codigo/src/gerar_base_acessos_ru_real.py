@@ -9,7 +9,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[1]
 BRUTOS = RAIZ / ".dados_locais/bruto/real"
 SAIDA = RAIZ / ".dados_locais/processado/base_acessos_ru_real.csv"
-CHAVE = ["data", "id_tipo_refeicao", "id_curso"]
+CHAVE = ["data", "restaurante_campus", "id_tipo_refeicao", "id_curso"]
 CAMPOS_ACESSO = [
     "codigo_discente",
     "restaurante_campus",

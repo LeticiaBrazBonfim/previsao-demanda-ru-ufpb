@@ -106,7 +106,7 @@ $env:RU_MODO_TESTE = 'observados'
 
 Para visualizar as tabelas e o gráfico, inicie o JupyterLab com `& $pythonProjeto -m jupyterlab --ContentsManager.allow_hidden=True` e abra a cópia em `.dados_locais/processado/`. O relatório HTML da revisão local fica em `.dados_locais/processado/relatorio_final_ru_ufpb.html`, quando disponível.
 
-O [gerador da base agregada](src/gerar_base_acessos_ru_real.py) é opcional. Ele lê também `CursoEstruturaCurricular.csv.gz` e `Discentes.csv.gz` e grava `.dados_locais/processado/base_acessos_ru_real.csv`. Essa base agrega todos os códigos de restaurante da extração. O notebook consolidado lê diretamente o arquivo bruto e aplica seu próprio recorte antes de agregar.
+O [gerador da base agregada](src/gerar_base_acessos_ru_real.py) é opcional. Ele lê também `CursoEstruturaCurricular.csv.gz` e `Discentes.csv.gz` e grava `.dados_locais/processado/base_acessos_ru_real.csv`. O CSV contém uma linha por combinação observada de data, código de restaurante (`restaurante_campus`), tipo de refeição e curso e inclui todos os códigos de restaurante da extração. O notebook consolidado lê diretamente o arquivo bruto e aplica seu próprio recorte antes de agregar.
 
 ### Piloto com dados sintéticos
 
