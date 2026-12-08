@@ -53,7 +53,9 @@ O processo exige acesso autorizado aos arquivos reais em `.dados_locais/bruto/re
     git ls-files .dados_locais
     python -m http.server 8020 --bind 127.0.0.1 --directory .dados_locais/processado/mvp_real_local
 
-O primeiro comando é necessário caso a base agregada local ainda não tenha sido gerada. O gerador da equipe agrega todos os códigos de restaurante presentes na extração; a demonstração real local consome essa base agregada e não reproduz necessariamente o recorte do código 3 utilizado no notebook consolidado. Não interpretar seus totais como exclusivos do RU de Bananeiras sem confirmar o recorte. A lista de arquivos reais versionados deve ficar vazia. Acesse http://127.0.0.1:8020. A versão real é uma cópia isolada da interface e usa seus próprios dados; nunca deve ser copiada para o repositório público. O script consolida códigos equivalentes de refeições. Para o lanche noturno, o custo unitário demonstrativo padrão é R$ 5,00, ajustável pelo parâmetro --custo-lanche. Assim como os demais, não constitui informação monetária institucional.
+Execute o primeiro comando para regenerar a base se o CSV local ainda não existir ou tiver sido gerado sem `restaurante_campus`. O MVP filtra o código `3` antes de agregar, seguindo o recorte exploratório do notebook consolidado. A correspondência desse código com o RU de Bananeiras depende de confirmação institucional. Os códigos e rótulos de refeição são preservados, inclusive quando dois códigos recebem o mesmo custo de simulação. O custo simulado dos códigos `7` e `8` é de R$ 5,00 por padrão e pode ser ajustado com `--custo-lanche`.
+
+Acesse http://127.0.0.1:8020. Mantenha a cópia local e seu JSON fora do versionamento e da publicação.
 
 ## 3. Registro de validação
 
@@ -65,7 +67,7 @@ O primeiro comando é necessário caso a base agregada local ainda não tenha si
 | Agrupamentos Dia, Mês, Trimestre, Ano | Conferidos em 32 cenários locais (4 agrupamentos × 2 filtros de curso × 4 intervalos) | Testes de consistência e gravação de 07/12 |
 | Calendário original sem seletor extra | Conferido | Interface final conferida localmente |
 | Ordenação decrescente em R$, título e previsão independente do agrupamento | Conferidos | Interface final e gravação de 07/12 |
-| Base real do painel novo | Preparação e reconciliação concluídas | Saída de src/preparar_mvp_real_local.py |
+| Base real do painel novo | O script reconcilia o total com o CSV filtrado pelo restaurante `3` | Saída de `src/preparar_mvp_real_local.py` |
 | Interface real atualizada | Não registrada como validação funcional integral | A reconciliação não substitui teste visual e funcional com dados reais |
 | Acurácia futura do MVP | Não demonstrada por esses testes | Necessita avaliação temporal apropriada |
 | Feedback do Demo Day e devolutiva | A registrar após 10/12 | Responsabilidade coletiva |

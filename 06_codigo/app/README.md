@@ -67,7 +67,7 @@ Na versão anterior, foram verificadas 196 médias sintéticas e 436 médias rea
 
 O gerador do painel atualizado reconciliou os acessos sintéticos com a fonte. A correção final foi conferida localmente em 07/12/2026: 32 cenários combinaram quatro agrupamentos, dois filtros de curso e quatro intervalos. Os totais históricos permaneceram iguais ao alternar o agrupamento; a ordenação monetária, o título e a independência da previsão foram preservados.
 
-A versão real local usa a base agregada de todos os códigos de restaurante da extração; não é necessariamente o mesmo recorte do notebook consolidado (código 3). A preparação da versão real local reconciliou a quantidade agregada com a fonte. Esse resultado não equivale a uma validação integral da interface real nem à aprovação por parte do RU.
+A versão real local filtra `restaurante_campus = 3` antes de agregar, seguindo o recorte exploratório do notebook consolidado. A correspondência desse código com o RU de Bananeiras depende de confirmação institucional. A versão real preserva os códigos e rótulos de refeição da fonte e reconcilia o total de acessos com as linhas desse recorte. A validação funcional com dados reais é uma etapa separada.
 
 ## Publicação, privacidade e limitações
 
