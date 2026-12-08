@@ -3,26 +3,42 @@
 venv/
 ENV/
 
+# Variáveis locais e chaves privadas
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Arquivos de bytecode Python
 __pycache__/
 *.py[cod]
 *$py.class
 
+# Caches, logs e arquivos temporários
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.log
+*.tmp
+*.temp
+
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
 
-# Dados brutos: somente os três CSVs do mock podem ser versionados
-dados/bruto/*
-!dados/bruto/.gitkeep
-!dados/bruto/mock/
-dados/bruto/mock/*
-!dados/bruto/mock/catraca_ru.csv
-!dados/bruto/mock/estudantes.csv
-!dados/bruto/mock/matriculas_componentes.csv
-
-# Saídas de análise futuras
-dados/processado/*
-!dados/processado/.gitkeep
+# Dados e saídas locais da E08 e de checkouts anteriores
+/.dados_locais/
+/dados/
+/06_codigo/.dados_locais/
+/06_codigo/dados/
+/06_codigo/data/*
+!/06_codigo/data/README.md
+!/06_codigo/data/catraca_ru.csv
+!/06_codigo/data/estudantes.csv
+!/06_codigo/data/matriculas_componentes.csv
+/E08_equipe02_final.zip
 
 # Arquivos de sistema operacional
 .DS_Store
@@ -32,5 +48,16 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Arquivos Agente IA
+# Instruções e configurações locais de agentes
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+.codex/
+.cursor/
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
 docs_agente/
