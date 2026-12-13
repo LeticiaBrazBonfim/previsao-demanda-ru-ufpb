@@ -21,18 +21,18 @@ A base real usa a contagem de linhas da extração para cada combinação de dat
 
 ## Estrutura da Entrega 8
 
-A raiz do repositório corresponde à pasta da Entrega 8. Os nomes abaixo seguem o guia da disciplina.
+A pasta `06_codigo/` do ZIP é exportada da tag `v1.0-final`. Os demais materiais ficam na raiz do pacote conforme o guia da disciplina.
 
-| Caminho | Situação nesta versão |
+| Caminho | Conteúdo |
 | --- | --- |
-| `00_LEIA-ME.pdf` | Pendente de montagem com a lista do conteúdo final, o link do repositório e a tag. |
-| `01_relatorio_final.pdf` | Pendente da versão técnica final. Há um relatório preliminar da E06 e um HTML de revisão local. |
-| `02_model_card.pdf` | Pendente da versão atualizada e datada. |
-| `03_slides_demo_day.pdf` | Pendente da versão dos slides enviada para o Demo Day. |
-| `04_devolutiva/matriz_feedback.pdf` e `04_devolutiva/devolutiva.pdf` | Pendentes dos documentos de feedback e devolutiva. |
-| [`04_devolutiva/evidencias_extensao/`](../04_devolutiva/evidencias_extensao/) | Pasta preparada para os registros datados. |
-| `05_contribuicoes.pdf` | Pendente dos registros finais por integrante. As contribuições anteriores estão no [histórico](notebooks/individuais/README.md) e nos [registros das entregas](notebooks/materiais/docs/entregas/). |
-| `06_codigo/` | Código e materiais disponíveis neste checkout. A tag `v1.0-final` ainda precisa ser criada para a entrega. |
+| `00_LEIA-ME.pdf` | Equipe, demandante, conteúdo do pacote e link do repositório com a tag. |
+| `01_relatorio_final.pdf` | Relatório técnico final. |
+| `02_model_card.pdf` | Model card atualizado e datado. |
+| `03_slides_demo_day.pdf` | Slides enviados para o Demo Day. |
+| `04_devolutiva/matriz_feedback.pdf` e `04_devolutiva/devolutiva.pdf` | Feedback e devolutiva ao demandante. |
+| `04_devolutiva/evidencias_extensao/` | Registros datados das atividades de extensão. |
+| `05_contribuicoes.pdf` | Contribuições individuais com os commits de referência. |
+| `06_codigo/` | Arquivos de código e instruções de reprodução. |
 
 ### Conteúdo de `06_codigo/`
 
@@ -48,12 +48,9 @@ A raiz do repositório corresponde à pasta da Entrega 8. Os nomes abaixo seguem
 │   ├── E06_equipe02_relatorio_preliminar.ipynb
 │   ├── individuais/               # Notebooks das contribuições individuais
 │   └── materiais/                 # Contratos, relatórios e resultados arquivados de E04–E06
-├── app/                           # Destino do MVP a integrar
+├── app/                           # MVP interativo e demonstração sintética
 └── data/
-    ├── README.md                  # Origem dos arquivos e acesso autorizado aos dados reais
-    ├── catraca_ru.csv
-    ├── estudantes.csv
-    └── matriculas_componentes.csv
+    └── README.md                 # Geração do mock e acesso autorizado aos dados reais
 ```
 
 | Entrega | Notebook | Material complementar |
@@ -62,15 +59,13 @@ A raiz do repositório corresponde à pasta da Entrega 8. Os nomes abaixo seguem
 | E05 | [Primeiro modelo e resíduos](notebooks/E05_equipe02_pacote_a1.ipynb) | [Relatório em PDF](notebooks/materiais/output/pdf/E05_equipe02_pacote_a1.pdf) |
 | E06 | [Comparação de modelos](notebooks/E06_equipe02_relatorio_preliminar.ipynb) | [Relatório preliminar em PDF](notebooks/materiais/output/pdf/E06_equipe02_relatorio_preliminar.pdf) e [consolidação da E05 e da E06](notebooks/materiais/docs/relatorio_consolidacao_e05_e06.md) |
 
-A área de execução `.dados_locais/` fica dentro de `06_codigo/` no ambiente de trabalho e fora do pacote de entrega. As regras de integração estão no [guia de contribuição](../.github/CONTRIBUTING.md).
-
-As pastas em preparação contêm um `.gitkeep` para aparecerem no GitHub até receberem os arquivos da entrega.
+A área de execução `.dados_locais/` fica dentro de `06_codigo/` no ambiente de trabalho e fora do pacote de entrega. O guia de contribuição está no [repositório do projeto](https://github.com/LeticiaBrazBonfim/previsao-demanda-ru-ufpb/blob/v1.0-final/.github/CONTRIBUTING.md).
 
 ## Pré-requisitos
 
 - **Python 3.14.8**, versão usada na execução local, disponível como `python` no terminal.
 - Dependências com versões fixadas em [`requirements.txt`](requirements.txt).
-- Os três CSVs sintéticos estão em [`data/`](data/README.md) e podem ser usados diretamente no piloto.
+- Os três CSVs sintéticos estão em [`data/`](data/README.md) no repositório. Na cópia do pacote, gere-os a partir das instruções dessa pasta.
 - Por segurança, os dados reais e seus resultados ficam somente no ambiente local autorizado. O [guia de obtenção](data/README.md) explica como solicitar a extração da UFPB e colocá-la em `.dados_locais/bruto/real/`.
 
 ## Variáveis de ambiente
@@ -91,6 +86,7 @@ Execute os comandos a partir de `06_codigo/`. Em uma instalação nova, crie o a
 python -m venv .venv
 $pythonProjeto = '.\.venv\Scripts\python.exe'
 & $pythonProjeto -m pip install -r requirements.txt
+New-Item -ItemType Directory -Path .dados_locais/processado -Force | Out-Null
 ```
 
 Se o checkout já tiver o ambiente virtual na raiz do repositório, use `$pythonProjeto = '..\.venv\Scripts\python.exe'`.
@@ -126,6 +122,29 @@ As verificações implementadas ficam nas células dos notebooks. A execução c
 Para repetir a validação do notebook real, troque `observados` por `preparo` no comando acima. A comparação usa treino de março de 2023 a junho de 2025 e validação de julho a dezembro de 2025. A busca de hiperparâmetros usa três dobras cronológicas dentro do treino, com codificação ajustada em cada dobra e semente `2026` nos modelos aleatórios. O teste retrospectivo, executado em `observados`, cobre janeiro a outubro de 2026 e usa as abordagens selecionadas antes de consultar os alvos desse período.
 
 ## Demonstração
+
+### Aplicação RU Analytics
+
+Para executar a demonstração sintética, prepare os CSVs conforme a seção anterior e rode:
+
+```powershell
+& $pythonProjeto src/gerar_historico_mvp.py
+& $pythonProjeto -m http.server 8000 --bind 127.0.0.1 --directory app
+```
+
+Acesse [o painel local](http://127.0.0.1:8000). A aplicação usa a média histórica descrita no [guia do MVP](app/README.md). A E06 executa a avaliação dos modelos em um notebook próprio.
+
+Com as três entradas institucionais autorizadas, prepare o painel real a partir de um checkout Git da tag da entrega. O gerador do painel confere via Git se o CSV agregado e os arquivos de saída estão em caminhos ignorados. Execute a partir de `06_codigo/`:
+
+```powershell
+& $pythonProjeto src/gerar_base_acessos_ru_real.py
+& $pythonProjeto src/preparar_mvp_real_local.py
+& $pythonProjeto -m http.server 8000 --bind 127.0.0.1 --directory .dados_locais/processado/mvp_real_local
+```
+
+Mantenha o painel real e seus derivados no computador autorizado. A documentação do aplicativo descreve o recorte, a previsão e os valores monetários simulados.
+
+### Notebooks
 
 Na seção **Demonstração local** do notebook real, o exemplo prevê os acessos de **15/09/2026** para uma dupla de refeição e curso conhecida no histórico. A saída mostra a estimativa pela média histórica por dia da semana, a explicação do valor e a previsão do Random Forest como comparação. Para consultar outra combinação, execute a cópia local em ordem no JupyterLab e ajuste a data e os códigos na célula de demonstração.
 

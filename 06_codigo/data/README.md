@@ -1,14 +1,20 @@
 # Dados para reprodução
 
-## Dados sintéticos disponíveis no repositório
+## Dados sintéticos
 
 | Arquivo | Conteúdo simulado |
 | --- | --- |
-| [`catraca_ru.csv`](catraca_ru.csv) | Registros de utilização do RU. |
-| [`estudantes.csv`](estudantes.csv) | Cadastros e vínculos acadêmicos fictícios. |
-| [`matriculas_componentes.csv`](matriculas_componentes.csv) | Matrículas, componentes curriculares e horários simulados. |
+| `catraca_ru.csv` | Registros de utilização do RU. |
+| `estudantes.csv` | Cadastros e vínculos acadêmicos fictícios. |
+| `matriculas_componentes.csv` | Matrículas, componentes curriculares e horários simulados. |
 
-Os notebooks do piloto usam esses arquivos diretamente. Para regenerá-los, use o [gerador](../src/gerar_mock_diario.py) na pasta `06_codigo/`, com as dependências do projeto.
+Se você abriu o ZIP da Entrega 8, gere os três CSVs antes de executar os notebooks sintéticos. Configure o ambiente conforme o [README do código](../README.md) e execute, a partir de `06_codigo/`:
+
+```powershell
+& $pythonProjeto src/gerar_mock_diario.py
+```
+
+O gerador usa semente fixa e grava os arquivos em `data/`. Os CSVs sintéticos também estão disponíveis no repositório.
 
 ## Dados institucionais
 
