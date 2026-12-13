@@ -23,6 +23,14 @@ A base real usa a contagem de linhas da extração para cada combinação de dat
 
 A pasta `06_codigo/` do ZIP é exportada da tag `v1.0-final`. Os demais materiais ficam na raiz do pacote conforme o guia da disciplina.
 
+Depois da criação da tag, execute este comando na raiz do repositório para preparar a cópia de código:
+
+```powershell
+git archive --format=zip --output=E08_codigo.zip v1.0-final 06_codigo
+```
+
+Extraia `06_codigo/` desse arquivo intermediário para a pasta `E08_equipe02_final/`. A exportação inclui `data/README.md` com os comandos de reprodução. Os CSVs sintéticos podem ser regenerados conforme esse guia.
+
 | Caminho | Conteúdo |
 | --- | --- |
 | `00_LEIA-ME.pdf` | Equipe, demandante, conteúdo do pacote e link do repositório com a tag. |
