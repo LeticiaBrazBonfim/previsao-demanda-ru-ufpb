@@ -1,0 +1,1206 @@
+{
+    "tipo_dados": "sintetico",
+    "data_previsao": "2026-12-07",
+    "data_corte": "2026-12-06",
+    "modelo": "Média histórica por dia da semana",
+    "cursos": [
+        {
+            "id_curso": "CUR_01",
+            "curso_nome": "CURSO_TECNICO_A"
+        },
+        {
+            "id_curso": "CUR_02",
+            "curso_nome": "CURSO_TECNICO_B"
+        },
+        {
+            "id_curso": "CUR_03",
+            "curso_nome": "CURSO_TECNICO_C"
+        },
+        {
+            "id_curso": "CUR_04",
+            "curso_nome": "CURSO_TECNICO_D"
+        },
+        {
+            "id_curso": "CUR_05",
+            "curso_nome": "CURSO_TECNICO_E"
+        },
+        {
+            "id_curso": "CUR_06",
+            "curso_nome": "CURSO_TECNICO_F"
+        },
+        {
+            "id_curso": "__todos__",
+            "curso_nome": "Todos os cursos técnicos"
+        }
+    ],
+    "refeicoes": [
+        {
+            "id_tipo_refeicao": "2",
+            "tipo_refeicao": "Almoço"
+        },
+        {
+            "id_tipo_refeicao": "1",
+            "tipo_refeicao": "Café da manhã"
+        },
+        {
+            "id_tipo_refeicao": "3",
+            "tipo_refeicao": "Jantar"
+        },
+        {
+            "id_tipo_refeicao": "__todos__",
+            "tipo_refeicao": "Todas as refeições"
+        }
+    ],
+    "medias_semanais": [
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 3.85
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 4.0
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 3.87
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 4.03
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 3.89
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 1.28
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 8.07
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 7.88
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 7.96
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 8.18
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 8.01
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 1.6
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 3.42
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 3.53
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 3.41
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 3.3
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 3.48
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 1.2
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 14.14
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 14.18
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 14.0
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 14.1
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 14.09
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 2.23
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 5.85
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 5.69
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 5.85
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 5.66
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 5.88
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 2.95
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 9.81
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 9.91
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 9.9
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 9.88
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 9.67
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 3.39
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 5.21
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 5.25
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 5.14
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 5.18
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 5.23
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 2.89
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 20.73
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 20.72
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 20.71
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 20.5
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 20.7
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 8.94
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 3.77
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 3.93
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 3.86
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 3.8
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 3.98
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 1.17
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 8.2
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 8.04
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 8.06
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 7.93
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 8.2
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 1.48
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 3.27
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 3.49
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 3.5
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 3.55
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 3.37
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 1.15
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 13.99
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 14.09
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 14.24
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 14.08
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 14.31
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 2.12
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 5.8
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 5.77
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 5.62
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 5.76
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 5.77
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 2.95
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 9.81
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 9.89
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 9.81
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 9.99
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 10.0
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 3.39
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 5.34
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 5.18
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 5.18
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 5.07
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 5.2
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 2.84
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 20.82
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 20.65
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 20.5
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 20.67
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 20.77
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 8.86
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 3.9
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 3.85
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 3.91
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 3.83
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 3.71
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 1.23
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 8.0
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 7.96
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 7.99
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 7.76
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 7.97
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 1.55
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 3.58
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 3.31
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 3.52
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 3.27
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 3.27
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 1.22
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 14.31
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 13.99
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 14.23
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 13.71
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 13.9
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 2.22
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 5.72
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 5.66
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 5.81
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 5.61
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 5.77
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 3.03
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 9.8
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 9.84
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 9.8
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 9.73
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 9.89
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 3.4
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 5.3
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 5.21
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 5.31
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 5.18
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 5.24
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 2.81
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 20.68
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 20.58
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 20.83
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 20.35
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 20.77
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 9.04
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 0,
+            "media": 27.24
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 1,
+            "media": 27.06
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 2,
+            "media": 27.16
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 3,
+            "media": 26.74
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 4,
+            "media": 27.1
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "dia_semana": 5,
+            "media": 9.8
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 0,
+            "media": 51.77
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 1,
+            "media": 51.79
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 2,
+            "media": 51.82
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 3,
+            "media": 51.61
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 4,
+            "media": 52.1
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "dia_semana": 5,
+            "media": 13.08
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 0,
+            "media": 24.39
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 1,
+            "media": 24.12
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 2,
+            "media": 24.28
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 3,
+            "media": 23.66
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 4,
+            "media": 24.16
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "dia_semana": 5,
+            "media": 9.55
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 0,
+            "media": 103.39
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 1,
+            "media": 102.97
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 2,
+            "media": 103.26
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 3,
+            "media": 102.01
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 4,
+            "media": 103.36
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "dia_semana": 5,
+            "media": 32.4
+        }
+    ],
+    "medias_gerais": [
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "1",
+            "media": 3.76
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "2",
+            "media": 7.22
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "3",
+            "media": 3.25
+        },
+        {
+            "id_curso": "CUR_01",
+            "id_tipo_refeicao": "__todos__",
+            "media": 12.33
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "1",
+            "media": 5.33
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "2",
+            "media": 8.77
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "3",
+            "media": 4.83
+        },
+        {
+            "id_curso": "CUR_02",
+            "id_tipo_refeicao": "__todos__",
+            "media": 18.72
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "1",
+            "media": 3.65
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "2",
+            "media": 7.27
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "3",
+            "media": 3.27
+        },
+        {
+            "id_curso": "CUR_03",
+            "id_tipo_refeicao": "__todos__",
+            "media": 12.38
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "1",
+            "media": 5.29
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "2",
+            "media": 8.83
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "3",
+            "media": 4.81
+        },
+        {
+            "id_curso": "CUR_04",
+            "id_tipo_refeicao": "__todos__",
+            "media": 18.71
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "1",
+            "media": 3.65
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "2",
+            "media": 7.16
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "3",
+            "media": 3.2
+        },
+        {
+            "id_curso": "CUR_05",
+            "id_tipo_refeicao": "__todos__",
+            "media": 12.24
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "1",
+            "media": 5.28
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "2",
+            "media": 8.74
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "3",
+            "media": 4.85
+        },
+        {
+            "id_curso": "CUR_06",
+            "id_tipo_refeicao": "__todos__",
+            "media": 18.71
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "1",
+            "media": 24.19
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "2",
+            "media": 45.36
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "3",
+            "media": 21.69
+        },
+        {
+            "id_curso": "__todos__",
+            "id_tipo_refeicao": "__todos__",
+            "media": 91.23
+        }
+    ]
+}

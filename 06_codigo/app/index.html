@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2032">
+<title>Planejamento do RU | RU Analytics</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="styles.css?v=e08-5">
+<script src="app.js?v=e08-5" defer></script>
+</head>
+<body>
+<main class="container">
+  <header class="topo">
+    <div class="hero-conteudo">
+      <div class="marca"><img src="assets/logo.svg" alt="" width="38" height="38"><span>RU ANALYTICS <span class="marca-divisor">/</span> UFPB</span></div>
+      <h1>Planejamento do RU</h1>
+      <p>Histórico de acessos e previsão de demanda para apoiar o planejamento dos cursos técnicos.</p>
+    </div>
+  </header>
+  <section class="filtros" aria-label="Filtros do planejamento">
+    <div class="filtro"><label for="curso">Curso</label><select id="curso" disabled><option value="__todos__">Todos os cursos</option></select></div>
+    <div class="filtro periodo"><span id="periodo-label">Período do histórico</span><div class="datas" role="group" aria-labelledby="periodo-label">
+      <label class="sr-only" for="inicio">Data inicial</label><input id="inicio" type="date" required>
+      <span aria-hidden="true">a</span>
+      <label class="sr-only" for="fim">Data final</label><input id="fim" type="date" required>
+    </div></div>
+  </section>
+  <p class="aviso" id="aviso" role="status">Carregando histórico sintético...</p>
+  <section class="paineis" aria-label="Dados históricos e previsão">
+    <article class="painel historico">
+      <header class="painel-topo"><div><h2>Dados Históricos</h2><p id="periodo-historico" class="periodo-texto">—</p></div>
+        <div class="agrupar"><span id="agrupar-label">Agrupar por</span><div class="segmentos" role="group" aria-labelledby="agrupar-label">
+          <button type="button" data-grupo="dia" aria-pressed="true">Dia</button><button type="button" data-grupo="mes" aria-pressed="false">Mês</button><button type="button" data-grupo="trimestre" aria-pressed="false">Trimestre</button><button type="button" data-grupo="ano" aria-pressed="false">Ano</button>
+        </div></div>
+      </header>
+      <div class="indicadores"><div><strong id="h-total">—</strong><span>Acessos</span><small class="escopo-total">Todo o intervalo</small></div><div><strong id="h-valor">—</strong><span>Valor Total (R$)</span></div></div>
+      <section class="detalhe"><div class="detalhe-topo"><h3>Total por curso</h3><span>Valor (R$)</span></div><div id="h-cursos" class="linhas"></div></section>
+      <section class="detalhe"><div class="detalhe-topo"><h3>Total por refeição</h3><span>Valor (R$)</span></div><div id="h-refeicoes" class="linhas"></div></section>
+    </article>
+    <article class="painel previsao">
+      <header class="painel-topo"><div><h2>Previsão (próximo dia)</h2><p id="data-previsao" class="periodo-texto">—</p></div></header>
+      <div class="indicadores"><div><strong id="p-total">—</strong><span>Acessos Estimados</span></div><div><strong id="p-valor">—</strong><span>Valor Total Estimado (R$)</span></div></div>
+      <section class="detalhe"><div class="detalhe-topo"><h3>Total por curso</h3><span>Valor Estimado (R$)</span></div><div id="p-cursos" class="linhas"></div></section>
+      <section class="detalhe"><div class="detalhe-topo"><h3>Total por refeição</h3><span>Valor Estimado (R$)</span></div><div id="p-refeicoes" class="linhas"></div></section>
+    </article>
+  </section>
+  <section class="grafico-card" aria-labelledby="titulo-valor">
+    <header class="grafico-topo"><h2 id="titulo-valor">Valor Total (R$)</h2><div class="legenda"><span><i class="ponto azul"></i>Histórico</span><span id="legenda-previsao"><i class="ponto verde"></i>Previsão</span><span><i class="pontilhado"></i>Tendência histórica</span></div></header>
+    <p class="grafico-hint" id="grafico-hint">Valores em R$ por período. Deslize para visualizar todas as barras.</p>
+    <div id="grafico-scroll" class="grafico-scroll" tabindex="0" role="region" aria-label="Gráfico de barras de valores, com rolagem horizontal"><div id="grafico"></div></div>
+  </section>
+  <p class="nota">Valores em R$ calculados com custo unitário simulado por refeição.</p>
+  <footer><footer>
+    <span id="metodo">
+        Previsão: média histórica por dia da semana
+        e combinação de curso e refeição.
+    </span>
+
+    <span>
+        Projeto acadêmico · Equipe 02 · Não oficial da UFPB
+    </span>
+
+    <div class="creditos-finais">
+        <span>Dados sintéticos</span>
+        <span>Imagem ilustrativa gerada por IA</span>
+    </div>
+</footer>
+</main>
+</body>
+</html>
