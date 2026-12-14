@@ -24,14 +24,14 @@ Por fim, organizei a documentação da aplicação, o registro dos testes, as or
 
 | Atividade | Referência |
 |---|---|
-| Análise individual da E06 | 06_codigo/notebooks/individuais/entrega-06-kaiovitormr.ipynb e 06_codigo/notebooks/materiais/docs/entregas/entrega-06-kaiovitormr.md, branch entrega-06-kaiovitormr; SHA a consultar |
+| Análise individual da E06 | 06_codigo/notebooks/individuais/entrega-06-kaiovitormr.ipynb e 06_codigo/notebooks/materiais/docs/entregas/entrega-06-kaiovitormr.md, branch entrega-06-kaiovitormr; commit 4f19f76 |
 | Implementação inicial da E07 | Repositório acadêmico, commit [35b01d5](https://github.com/LeticiaBrazBonfim/previsao-demanda-ru-ufpb/commit/35b01d5), feat(mvp): implementa RU Analytics para entrega 07 |
-| Correção do validador real e documentação E07 | 06_codigo/src/validar_mvp.py e 06_codigo/app/README.md; SHA a consultar no histórico acadêmico |
+| Correção do validador real e documentação E07 | 06_codigo/src/validar_mvp.py e 06_codigo/app/README.md; commit 6b7998c |
 | Revisão intermediária do agrupamento | Repositório independente de publicação, commit [beaeb11](https://github.com/kaiovitormr/ru-analytics-mvp/commit/beaeb11), fix(mvp): agrupa detalhamentos pelo calendario original |
-| Preparação real local e atualização do MVP no repositório acadêmico | 06_codigo/src/preparar_mvp_real_local.py, 06_codigo/src/gerar_historico_mvp.py e 06_codigo/app/; SHA a registrar após integração |
-| Documentação da Entrega 8 | 06_codigo/notebooks/materiais/docs/documentacao_mvp_e08.md, 06_codigo/notebooks/materiais/docs/secao_produto_e_funcionamento.md, 06_codigo/notebooks/materiais/docs/entregas/entrega-08-kaiovitormr.md e 06_codigo/app/README.md; SHA a registrar após commit |
+| Preparação real local e atualização do MVP no repositório acadêmico | 06_codigo/src/preparar_mvp_real_local.py, 06_codigo/src/gerar_historico_mvp.py e 06_codigo/app/; commits da5819c, 0dd59ef e 377cbbc |
+| Documentação da Entrega 8 | 06_codigo/notebooks/materiais/docs/documentacao_mvp_e08.md, 06_codigo/notebooks/materiais/docs/secao_produto_e_funcionamento.md, 06_codigo/notebooks/materiais/docs/entregas/entrega-08-kaiovitormr.md e 06_codigo/app/README.md; commit da5819c |
 
-Os dois commits identificados pertencem a repositórios diferentes. A referência da publicação não substitui o commit correspondente no repositório acadêmico. Os hashes faltantes devem ser recuperados do histórico efetivo, sem inventar identificadores.
+Os dois commits identificados pertencem a repositórios diferentes. A referência da publicação não substitui o commit correspondente no repositório acadêmico. 
 
 ## Resultados e revisão
 
@@ -41,7 +41,7 @@ Os dois commits identificados pertencem a repositórios diferentes. A referênci
 - Preparação da base interna real: reconciliação concluída. Não se afirma validação integral da interface real sem registro específico.
 - O uso de média histórica na interface não representa execução de Ridge ou Random Forest, nem garantia de precisão futura.
 
-Minha documentação foi preparada antes do Demo Day de 10/12. Após a apresentação, a equipe deve complementar o registro com os feedbacks efetivamente recebidos e eventuais alterações, vincular os commits faltantes e integrar o texto à versão final. A criação da tag v1.0-final e a organização do ZIP coletivo são coordenadas por Letícia.
+Este registro técnico foi preparado antes do Demo Day de 10/12. A matriz de feedback e o registro de extensão da E8 documentam as atividades de encerramento.
 
 ## Uso de inteligência artificial
 
