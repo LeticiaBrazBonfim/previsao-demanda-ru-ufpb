@@ -97,6 +97,8 @@ Se o checkout já tiver o ambiente virtual na raiz do repositório, use `$python
 
 ### Notebook consolidado com dados reais
 
+Inicie o kernel em `06_codigo/` ou em uma subpasta. O notebook sobe até encontrar `requirements.txt` e `data/README.md` na mesma pasta, inclusive em uma cópia exportada sem Git. A extração autorizada continua em `.dados_locais/bruto/real/`, relativa a essa raiz.
+
 Com a extração autorizada no local indicado acima, execute todas as células e salve a cópia com resultados na pasta local.
 
 ```powershell
